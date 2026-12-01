@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title th:replace="~{/include/title.html::title}"></title>
+
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/header_nav_footer.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+
+    <script th:src="@{/js/admin.js}"></script>
+</head>
+
+<body>
+
+<header th:replace="~{/include/header_nav_footer.html::header}"></header>
+
+<section>
+
+    <div class="admin_page_wrap">
+
+        <div class="admin_list_header">
+            <p class="sub_title">File Security Check</p>
+            <h2>파일 검사</h2>
+            <p class="desc">업로드된 이미지 파일을 검사합니다.</p>
+        </div>
+
+        <div class="file_check_card">
+
+            <div class="upload_file_list_wrap">
+                <div class="result_top">업로드 파일 목록</div>
+
+                <table class="upload_file_table">
+                    <thead>
+                    <tr>
+                        <th>NO</th>
+                        <th>작성자</th>
+                        <th>일정 제목</th>
+                        <th>파일명</th>
+                        <th>선택</th>
+                    </tr>
+                    </thead>
+                    <tbody id="upload_file_tbody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="form_group">
+
+                <label>파일명 입력</label>
+
+                <div class="file_input_wrap">
+
+                    <input type="text"
+                           id="file_name"
+                           placeholder="예: test.jpg">
+
+                    <button type="button"
+                            class="check_btn"
+                            onclick="checkFile()">
+                        검사 실행
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="result_wrap">
+
+                <div class="preview_wrap">
+                    <img id="preview_img" style="display:none;">
+                </div>
+
+                <pre id="result_area">
+                    결과가 여기에 표시됩니다.
+                </pre>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer th:replace="~{/include/header_nav_footer.html::footer}"></footer>
+
+</body>
+</html>

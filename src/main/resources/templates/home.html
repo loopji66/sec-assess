@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:replace="~{/include/title.html::title}"></title>
+
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/header_nav_footer.css}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+
+    <script th:src="@{/js/home.js}"></script>
+</head>
+<body>
+
+<header th:replace="~{/include/header_nav_footer.html::header}"></header>
+
+<section>
+    <div id="section_wrap" class="home_wrap">
+        <div class="welcome_message"
+             sec:authorize="isAuthenticated()">
+
+            <span class="welcome_badge">WELCOME</span>
+
+            <span class="welcome_user">
+        <span sec:authentication="name"></span>님,
+        안녕하세요 👋
+    </span>
+
+        </div>
+        <div class="home_hero">
+            <div class="hero_text">
+               <!-- <p class="sub_title">Smart Schedule Manager</p> -->
+
+                <h1>
+                    나의 하루를<br>
+                    더 체계적으로 관리하세요
+                </h1>
+
+                <p class="desc">
+                    캘린더를 통해 개인 일정, 중요한 약속, 할 일을
+                    한눈에 확인하고 관리할 수 있습니다.
+                </p>
+
+                <div class="hero_btns">
+                    <a th:href="@{/planner}" class="btn primary">일정 관리</a>
+                    <a th:href="@{/planner/today}" class="btn secondary">오늘 일정</a>
+                </div>
+            </div>
+
+            <div class="hero_card">
+                <div class="card_header">
+                    <span id="home_today_date">오늘</span>
+                    <strong>오늘 할 일</strong>
+                </div>
+
+                <ul class="schedule_list" id="home_today_list">
+                </ul>
+                <a th:href="@{/planner/today}" class="mini_link">전체보기</a>
+            </div>
+        </div>
+
+        <div class="feature_area">
+            <div class="feature_box">
+                <h3>일정 등록</h3>
+                <p>중요한 일정을 빠르게 등록하고 관리할 수 있습니다.</p>
+            </div>
+
+            <div class="feature_box">
+                <h3>캘린더 확인</h3>
+                <p>월별, 주별 일정을 한눈에 확인할 수 있습니다.</p>
+            </div>
+
+            <div class="feature_box">
+                <h3>할 일 관리</h3>
+                <p>오늘 해야 할 일을 정리하고 우선순위를 관리할 수 있습니다.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer th:replace="~{/include/header_nav_footer.html::footer}"></footer>
+
+</body>
+</html>

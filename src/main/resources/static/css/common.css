@@ -1,0 +1,112 @@
+/*
+* {
+	margin: 0; padding: 0;
+	}
+
+a {
+	color: #404040;
+	text-decoration: none;
+	}
+
+li {
+	list-style: none;
+	}
+
+input {
+	width: 300px;
+	padding: 10px;
+	border-radius: 5px;
+	border: 1px solid #ccc;
+	outline: none;
+	margin: 3px;
+	}
+
+input[type='button'],
+input[type='reset'] {
+	width: 150px;
+	cursor: pointer;
+	}*/
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: "Arial", sans-serif;
+	background: #f5f7fb;
+	color: #222;
+}
+
+a {
+	text-decoration: none;
+	color: inherit;
+}
+
+li {
+	list-style: none;
+}
+
+input {
+	width: 300px;
+	padding: 12px;
+	border: 1px solid #d8dce6;
+	border-radius: 10px;
+	outline: none;
+}
+
+input:focus {
+	border-color: #5b7cff;
+}
+
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+	width: 140px;
+	cursor: pointer;
+	border: none;
+	background: #5b7cff;
+	color: #fff;
+	font-weight: 600;
+}
+
+/* ===== TOAST (공통 알림) ===== */
+.toast {
+	position: fixed;
+	top: 20px;
+	left: 50%;
+	transform: translateX(-50%) translateY(-20px);
+
+	background: #ff5d5d;
+	color: #fff;
+
+	padding: 12px 20px;
+	border-radius: 10px;
+
+	font-size: 14px;
+	font-weight: 700;
+
+	opacity: 0;
+	transition: all 0.3s ease;
+	z-index: 9999;
+}
+
+.toast.show {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+/* 타입별 색상 */
+.toast.success {
+	background: #4caf50;
+}
+
+.toast.error {
+	background: #ff5d5d;
+}
+
+.toast.info {
+	background: #5b7cff;
+}
+

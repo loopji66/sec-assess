@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:replace="~{/include/title.html::title}"></title>
+
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/header_nav_footer.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+
+    <script th:src="@{/js/member.js}"></script>
+</head>
+<body>
+
+<header th:replace="~{/include/header_nav_footer.html::header}"></header>
+
+<section>
+    <div class="admin_wrap">
+
+        <div class="admin_card">
+
+            <div class="word">
+                <p class="sub_title">Administrator Request</p>
+
+                <h2>관리자 가입 신청</h2>
+
+                <p class="desc">
+                    관리자 계정은 SUPER ADMIN 승인 후 활성화됩니다.
+                </p>
+            </div>
+
+            <div class="content">
+
+                <form th:action="@{/admin/signup_confirm}"
+                      name="signup_form"
+                      method="post">
+
+                    <div class="form_group">
+                        <label>아이디</label>
+                        <input type="text" name="id">
+                    </div>
+
+                    <div class="form_group">
+                        <label>비밀번호</label>
+                        <input type="password" name="pw">
+                    </div>
+
+                    <div class="form_group">
+                        <label>이메일</label>
+
+                        <div class="email_group">
+
+                            <input type="text"
+                                   name="mailId"
+                                   placeholder="이메일 아이디">
+
+                            <select name="mailDomain"
+                                    id="mailDomain"
+                                    onchange="handleDomainChange()">
+
+                                <option value="naver.com">naver.com</option>
+                                <option value="gmail.com">gmail.com</option>
+                                <option value="daum.net">daum.net</option>
+                                <option value="direct">직접입력</option>
+
+                            </select>
+
+                        </div>
+
+                        <input type="text"
+                               name="mailDomainDirect"
+                               id="mailDomainDirect"
+                               placeholder="직접 입력 예: company.com"
+                               disabled>
+
+                    </div>
+
+                    <input type="hidden" name="mail">
+
+                    <div class="form_group">
+                        <label>전화번호</label>
+
+                        <input type="text"
+                               name="phone"
+                               id="phone"
+                               placeholder="01012345678"
+                               oninput="formatPhone(this)">
+                    </div>
+
+                    <div class="btn_group">
+
+                        <input type="button"
+                               value="가입 신청"
+                               onclick="signupForm();"
+                               class="submit_btn">
+
+                        <input type="reset"
+                               value="초기화"
+                               class="reset_btn">
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="other">
+
+                <p class="login_text">
+                    이미 계정이 있으신가요?
+                    <a th:href="@{/member/signin}" class="login_link">
+                        로그인
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<footer th:replace="~{/include/header_nav_footer.html::footer}"></footer>
+
+</body>
+</html>

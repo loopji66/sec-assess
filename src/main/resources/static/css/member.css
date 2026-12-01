@@ -1,0 +1,273 @@
+/*
+section {
+	width: 100%;
+	padding: 30px 0;
+}
+
+#section_wrap {
+	width: 1000px;
+	margin: 0 auto;
+}
+
+#section_wrap .word {
+	text-align: center;
+	font-weight: bolder;
+	margin: 20px 0;
+	}
+
+#section_wrap .content {
+	margin-bottom: 30px;
+	text-align: center;
+}
+
+#section_wrap .delete_account {
+	text-align: center;
+	margin-bottom: 50px;
+	}
+
+#section_wrap .delete_account a {
+	display: inline-block;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+	padding: 5px 10px;
+	}
+
+!* OTHER START *!
+#section_wrap .other {
+	text-align: center;
+	margin: 50px 0;
+}
+!* OTHER END *!*/
+
+section {
+	width: 100%;
+	padding: 80px 0;
+}
+
+.member_wrap {
+	width: 1100px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: center;
+}
+
+.member_card {
+	width: 560px;
+	background: #ffffff;
+	padding: 44px 38px;
+	border-radius: 18px;
+	box-shadow: 0 20px 45px rgba(47, 58, 95, 0.12);
+}
+
+.word {
+	text-align: center;
+	margin-bottom: 32px;
+}
+
+.word .sub_title {
+	font-size: 14px;
+	font-weight: 800;
+	color: #5b7cff;
+	letter-spacing: 1px;
+	margin-bottom: 10px;
+}
+
+.word h2 {
+	font-size: 30px;
+	color: #2f3a5f;
+	margin-bottom: 12px;
+}
+
+.word .desc {
+	font-size: 14px;
+	color: #6d7488;
+	line-height: 1.6;
+}
+
+.content form {
+	width: 100%;
+}
+
+.form_group {
+	margin-bottom: 20px;
+}
+
+.form_group label {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 15px;
+	font-weight: 700;
+	color: #1f2945;
+}
+
+.content input[type="text"],
+.content input[type="password"],
+.content input[type="email"],
+.content select {
+	width: 100%;
+	height: 54px;
+	margin: 0;
+	padding: 0 14px;
+	border: 1px solid #c8d0e0;
+	border-radius: 10px;
+	font-size: 14px;
+	background: #ffffff;
+	color: #1f2945;
+}
+
+.content input::placeholder {
+	color: #9aa3b2;
+}
+
+.content input:focus,
+.content select:focus {
+	border-color: #5b7cff;
+	box-shadow: 0 0 0 3px rgba(91, 124, 255, 0.12);
+	background: #ffffff;
+}
+
+.email_group {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+#mailDomainDirect:disabled {
+	background: #f1f3f8;
+	color: #aaa;
+}
+
+.btn_group {
+	display: flex;
+	gap: 10px;
+	margin-top: 20px;
+}
+
+.btn_group input {
+	flex: 1;
+	height: 54px;
+	border-radius: 10px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.content input.submit_btn {
+	background: linear-gradient(135deg, #5b7cff, #7c9cff);
+	color: #fff;
+	border: none;
+	font-weight: 800;
+	box-shadow: 0 6px 14px rgba(91, 124, 255, 0.25);
+	transition: all 0.2s ease;
+}
+
+.content input.submit_btn:hover {
+	background: linear-gradient(135deg, #4a68e0, #6d8cff);
+	transform: translateY(-2px);
+	box-shadow: 0 10px 20px rgba(91, 124, 255, 0.3);
+}
+
+.content input.reset_btn {
+	background: #ffffff;
+	color: #8a92a6;
+	border: 1px solid #c8d0e0;
+}
+
+.content input.reset_btn:hover {
+	background: #f6f7fb;
+	color: #555;
+}
+
+.other {
+	margin-top: 28px;
+	text-align: center;
+}
+
+.other a {
+	color: #5b7cff;
+	font-weight: 700;
+}
+
+.link {
+	font-size: 14px;
+	color: #8a92a6;
+}
+
+.link:hover {
+	color: #5b7cff;
+}
+
+.signup_text,
+.login_text {
+	margin-top: 18px;
+	font-size: 14px;
+	color: #8a92a6;
+}
+
+.signup_btn,
+.login_link {
+	margin-left: 6px;
+	padding: 0;
+	border: none;
+	background: none;
+	color: #5b7cff;
+	font-weight: 800;
+	font-size: 14px;
+	text-decoration: underline;
+	border-radius: 0;
+}
+
+.signup_btn:hover,
+.login_link:hover {
+	background: none;
+	color: #2f3a5f;
+}
+
+@media screen and (max-width: 1120px) {
+	.member_wrap {
+		width: 90%;
+	}
+}
+
+@media screen and (max-width: 520px) {
+	section {
+		padding: 50px 0;
+	}
+
+	.member_card {
+		width: 100%;
+		padding: 36px 24px;
+	}
+
+	.word h2 {
+		font-size: 26px;
+	}
+
+	.email_group {
+		grid-template-columns: 1fr;
+	}
+}
+
+.signup_box {
+	margin-top: 18px;
+	padding-top: 18px;
+	border-top: 1px solid #edf0f7;
+}
+
+.admin_signup_text {
+	margin-top: 10px;
+	font-size: 14px;
+	color: #8a92a6;
+}
+
+.admin_signup_btn {
+	margin-left: 6px;
+	color: #e05252;
+	font-weight: 800;
+	text-decoration: underline;
+}
+
+.admin_signup_btn:hover {
+	color: #b93a3a;
+}
+

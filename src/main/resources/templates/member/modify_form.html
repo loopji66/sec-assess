@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"
+        xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:replace="~{/include/title.html::title}" />
+
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/header_nav_footer.css}">
+    <link rel="stylesheet" th:href="@{/css/member.css}">
+
+    <script th:src="@{/js/member.js}"></script>
+
+</head>
+<body>
+
+    <header th:replace="~{/include/header_nav_footer.html::header}" />
+
+    <section>
+        <div class="member_wrap">
+
+            <div class="member_card">
+
+                <div class="word">
+                    <p class="sub_title">Edit Profile</p>
+                    <h2>회원정보 수정</h2>
+                    <p class="desc">회원 정보를 수정하고 최신 상태로 유지하세요.</p>
+                </div>
+
+                <div class="content">
+                    <form th:action="@{/member/modify_confirm}"
+                          name="modify_form"
+                          method="post">
+
+                        <input type="hidden" name="no" th:value="${loginedMemberDto.no}">
+
+                        <div class="form_group">
+                            <label>아이디</label>
+                            <input type="text"
+                                   name="id"
+                                   th:value="${loginedMemberDto.id}"
+                                   readonly>
+                        </div>
+
+                        <div class="form_group">
+                            <label>비밀번호</label>
+                            <input type="password" name="pw">
+                        </div>
+
+                        <div class="form_group">
+                            <label>이메일</label>
+                            <input type="email"
+                                   name="mail"
+                                   th:value="${loginedMemberDto.mail}">
+                        </div>
+
+                        <div class="form_group">
+                            <label>전화번호</label>
+                            <input type="text"
+                                   name="phone"
+                                   th:value="${loginedMemberDto.phone}"
+                                   oninput="formatPhone(this)">
+                        </div>
+
+                        <div class="btn_group">
+                            <input type="button"
+                                   value="수정하기"
+                                   onclick="modifyForm();"
+                                   class="submit_btn">
+
+                            <input type="reset"
+                                   value="초기화"
+                                   class="reset_btn">
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="other">
+                    <p class="login_text">
+                        돌아가기
+                        <a th:href="@{/}" class="login_link">Home</a>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer th:replace="~{/include/header_nav_footer.html::footer}" />
+
+</body>
+</html>

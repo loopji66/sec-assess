@@ -1,0 +1,14 @@
+backend/.gradle/
+backend/build/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+workspace/*
+!workspace/.gitkeep
+.env
+.env.*
+!.env.example
+
+scenarios/*-local.properties
+labs/fuzzing/.gradle/
+labs/fuzzing/build/

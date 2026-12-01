@@ -1,0 +1,17 @@
+// Used only for trusted Gradle targets; no edits to target build.gradle.
+gradle.projectsEvaluated {
+    def root = gradle.rootProject
+    def output = root.findProperty('assessmentOutput')
+    if (!output) throw new GradleException('assessmentOutput required')
+    def boot = root.tasks.findByName('bootJar')
+    if (boot != null) boot.destinationDirectory.set(root.file(output + '/jar'))
+    def spot = root.tasks.findByName('spotbugsMain')
+    if (spot != null) {
+        spot.ignoreFailures = true
+        spot.reports {
+            html.required = false
+            xml.required = true
+            xml.outputLocation = root.file(output + '/spotbugs.xml')
+        }
+    }
+}

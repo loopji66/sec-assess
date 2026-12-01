@@ -1,0 +1,83 @@
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<header th:fragment="header">
+    <script th:src="@{/js/common.js}"></script>
+
+    <div class="header_inner">
+
+        <!-- 로고 -->
+        <a th:href="@{/}" class="logo">
+            <div class="logo_box">📅</div>
+            <div class="logo_text_wrap">
+                <span class="logo_main">하루달력</span>
+                <span class="logo_sub">Schedule Manager</span>
+            </div>
+        </a>
+
+        <!-- 사용자 메뉴 -->
+        <div class="header_center">
+
+            <!-- 비로그인 -->
+            <th:block sec:authorize="!isAuthenticated()">
+                <a th:href="@{/}" class="menu_item">🏠 홈</a>
+            </th:block>
+
+            <!-- 일반 사용자 -->
+            <th:block sec:authorize="hasRole('USER')">
+                <a th:href="@{/}" class="menu_item">🏠 홈</a>
+                <a th:href="@{/planner}" class="menu_item">📅 일정 관리</a>
+                <a th:href="@{/planner/today}" class="menu_item">⏰ 오늘 일정</a>
+            </th:block>
+
+            <!-- 승인 대기 사용자 -->
+            <th:block sec:authorize="hasRole('PRE_USER')">
+                <a th:href="@{/}" class="menu_item">🏠 홈</a>
+                <span class="menu_item disabled">⏳ 승인 대기</span>
+            </th:block>
+
+            <!-- 관리자 -->
+            <th:block sec:authorize="hasAnyRole('ADMIN', 'SUPER_ADMIN')">
+                <a th:href="@{/admin/list}" class="menu_item">🛡 관리자 목록</a>
+                <a th:href="@{/admin/userList}" class="menu_item">👥 사용자 목록</a>
+                <a th:href="@{/admin/file_check}" class="menu_item">🖼 파일 검사</a>
+
+            </th:block>
+
+            <!-- 승인 대기 관리자 -->
+            <th:block sec:authorize="hasRole('PRE_ADMIN')">
+                <a th:href="@{/}" class="menu_item">🏠 홈</a>
+                <span class="menu_item disabled">⏳ 관리자 승인 대기</span>
+            </th:block>
+
+        </div>
+
+        <!-- 오른쪽 로그인 영역 -->
+        <div class="header_right">
+
+            <th:block sec:authorize="!isAuthenticated()">
+                <a th:href="@{/member/signup}" class="text_btn">회원가입</a>
+                <a th:href="@{/member/signin}" class="point_btn">로그인</a>
+            </th:block>
+
+            <th:block sec:authorize="isAuthenticated()">
+                <a th:href="@{/member/modify}" class="text_btn">회원정보 수정</a>
+                <a th:href="@{/member/signout_confirm}" class="point_btn">로그아웃</a>
+            </th:block>
+
+        </div>
+
+    </div>
+</header>
+
+<nav th:fragment="nav">
+</nav>
+
+<footer th:fragment="footer">
+    <div class="footer_inner">
+        Copyright MY CALENDAR. All Rights Reserved.
+    </div>
+</footer>
+
+</html>

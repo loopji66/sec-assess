@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTO Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.office.calendar.member.mapper.MemberMapper">
+
+    <cache />
+
+    <!-- 공통 SQL문 정의 -->
+    <sql id="whereMemberByID">
+        WHERE ID = #{id}
+    </sql>
+
+    <sql id="baseSelectFields">
+        SELECT * FROM MEMBER
+    </sql>
+
+
+    <select id="isMember"
+            resultType="Boolean"
+            parameterType="String">
+
+        <!--
+        SELECT COUNT(*) FROM MEMBER
+        WHERE ID = #{id}
+        -->
+
+        SELECT COUNT(*) FROM MEMBER
+        <include refid="whereMemberByID" />
+
+    </select>
+
+    <insert id="insertMember"
+            parameterType="MemberDto">
+
+        INSERT INTO MEMBER(ID, PW, MAIL, PHONE, AUTHORITY_NO)
+        VALUES(#{id}, #{pw}, #{mail}, #{phone}, 5)
+
+    </insert>
+
+    <select id="selectMemberByID"
+            resultType="MemberDto"
+            parameterType="String">
+
+        SELECT
+            M.NO,
+            M.ID,
+            M.PW,
+            M.MAIL,
+            M.PHONE,
+            M.AUTHORITY_NO,
+            A.ROLE_NAME,
+            M.REG_DATE,
+            M.MOD_DATE
+        FROM MEMBER M
+                 JOIN AUTHORITY A
+                      ON M.AUTHORITY_NO = A.NO
+        WHERE M.ID = #{id}
+
+    </select>
+
+    <update id="updateMember"
+            parameterType="MemberDto">
+
+        UPDATE
+            MEMBER
+        SET
+            PW = #{pw},
+            MAIL = #{mail},
+            PHONE = #{phone},
+            MOD_DATE = NOW()
+        WHERE
+            NO = #{no}
+
+    </update>
+
+    <select id="selectMemberByIDAndMail"
+            resultType="MemberDto"
+            parameterType="MemberDto">
+
+        <!--
+        SELECT * FROM USER_MEMBER
+        WHERE ID = #{id} AND MAIL = #{mail}
+        -->
+
+        <include refid="baseSelectFields" />
+        WHERE ID = #{id} AND MAIL = #{mail}
+
+    </select>
+
+    <update id="updatePassword"
+            parameterType="MemberDto">
+
+        UPDATE
+            MEMBER
+        SET
+            PW = #{memPw},
+            MOD_DATE = NOW()
+        WHERE
+            ID = #{memId}
+
+    </update>
+
+    <select id="selectAdminMembers"
+            resultType="MemberDto">
+
+        SELECT
+            M.NO,
+            M.ID,
+            M.MAIL,
+            M.PHONE,
+            M.AUTHORITY_NO,
+            A.ROLE_NAME,
+            M.REG_DATE,
+            M.MOD_DATE
+        FROM MEMBER M
+                 JOIN AUTHORITY A
+                      ON M.AUTHORITY_NO = A.NO
+        WHERE A.ROLE_NAME IN ('PRE_ADMIN', 'ADMIN', 'SUPER_ADMIN')
+        ORDER BY M.NO DESC
+
+    </select>
+
+    <select id="selectUserMembers"
+            resultType="MemberDto">
+
+        SELECT
+            M.NO,
+            M.ID,
+            M.MAIL,
+            M.PHONE,
+            M.AUTHORITY_NO,
+            A.ROLE_NAME,
+            M.REG_DATE,
+            M.MOD_DATE
+        FROM MEMBER M
+                 JOIN AUTHORITY A
+                      ON M.AUTHORITY_NO = A.NO
+        WHERE A.ROLE_NAME IN ('PRE_USER', 'USER')
+        ORDER BY M.NO DESC
+
+    </select>
+
+    <update id="updateMemberAuthority"
+            parameterType="MemberDto">
+
+        UPDATE MEMBER
+        SET
+            AUTHORITY_NO = ${authority_no},
+            MOD_DATE = NOW()
+        WHERE
+            NO = ${no}
+
+    </update>
+
+    <insert id="insertAdminMember"
+            parameterType="MemberDto">
+
+        INSERT INTO MEMBER(ID, PW, MAIL, PHONE, AUTHORITY_NO, REG_DATE)
+        VALUES(#{id}, #{pw}, #{mail}, #{phone}, 3, NOW())
+
+    </insert>
+
+    <select id="selectAdmins" parameterType="String" resultType="MemberDto">
+
+        SELECT
+            M.NO,
+            M.ID,
+            M.MAIL,
+            M.PHONE,
+            M.AUTHORITY_NO,
+            M.REG_DATE,
+            M.MOD_DATE,
+            A.ROLE_NAME
+        FROM
+            MEMBER M
+                JOIN
+            AUTHORITY A
+            ON
+                M.AUTHORITY_NO = A.NO
+
+        WHERE
+            (
+                A.ROLE_NAME = 'PRE_ADMIN'
+                    OR A.ROLE_NAME = 'ADMIN'
+                    OR A.ROLE_NAME = 'SUPER_ADMIN'
+                )
+
+          AND M.ID LIKE '%${keyword}%'
+
+        ORDER BY
+            M.NO DESC
+
+    </select>
+
+    <select id="searchMembers"
+            resultType="memberDto">
+
+        SELECT *
+        FROM member
+        WHERE id LIKE '%${keyword}%'
+
+    </select>
+
+</mapper>

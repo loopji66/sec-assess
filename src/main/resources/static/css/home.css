@@ -1,0 +1,293 @@
+section {
+	width: 100%;
+	padding: 70px 0;
+}
+
+.home_wrap {
+	width: 1100px;
+	margin: 0 auto;
+}
+
+.home_hero {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 60px;
+}
+
+.hero_text {
+	flex: 1;
+}
+
+.sub_title {
+	font-size: 15px;
+	font-weight: 800;
+	color: #5b7cff;
+	letter-spacing: 1px;
+	margin-bottom: 18px;
+}
+
+.hero_text h1 {
+	font-size: 44px;
+	line-height: 1.35;
+	color: #2f3a5f;
+	margin-bottom: 22px;
+}
+
+.desc {
+	font-size: 17px;
+	line-height: 1.8;
+	color: #6d7488;
+	margin-bottom: 34px;
+}
+
+.hero_btns {
+	display: flex;
+	gap: 14px;
+}
+
+.hero_btns a {
+	min-width: 150px;
+	text-align: center;
+}
+
+.btn {
+	display: inline-block;
+	padding: 14px 26px;
+	border-radius: 10px;
+	font-size: 15px;
+	font-weight: 800;
+	transition: all 0.2s ease;
+}
+
+.btn.primary {
+	background: #5b7cff;
+	color: #fff;
+	box-shadow: 0 6px 14px rgba(91, 124, 255, 0.25);
+}
+
+.btn.secondary {
+	background: #ffffff;
+	color: #5b7cff;
+	border: 1px solid #5b7cff;
+}
+
+.btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 20px rgba(91, 124, 255, 0.25);
+}
+
+.hero_card {
+	width: 370px;
+	background: #ffffff;
+	border-radius: 18px;
+	padding: 30px;
+	box-shadow: 0 20px 45px rgba(91, 124, 255, 0.18);
+}
+
+.card_header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 20px;
+}
+
+.card_header span {
+	padding: 6px 12px;
+	border-radius: 8px;
+	background: #eef2ff;
+	color: #5b7cff;
+	font-size: 13px;
+	font-weight: 800;
+}
+
+.card_header strong {
+	font-size: 18px;
+	color: #2f3a5f;
+}
+
+.schedule_list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.schedule_list li {
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: #f8faff;
+	color: #2f3a5f;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.schedule_list .task {
+	display: block;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.schedule_list li:last-child {
+	border-bottom: none;
+}
+
+.empty_home_plan {
+	color: #8a92a6 !important;
+	font-weight: 600 !important;
+	text-align: center;
+}
+
+.mini_link {
+	display: block;
+	margin-top: 16px;
+	text-align: right;
+	color: #5b7cff;
+	font-size: 14px;
+	font-weight: 800;
+}
+
+.time {
+	min-width: 58px;
+	padding: 7px 10px;
+	border-radius: 8px;
+	background: #f1f4ff;
+	color: #5b7cff;
+	font-size: 13px;
+	font-weight: 800;
+	text-align: center;
+}
+
+.task {
+	color: #555f7a;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.feature_area {
+	margin-top: 70px;
+	display: flex;
+	gap: 24px;
+}
+
+.feature_box {
+	flex: 1;
+	background: #ffffff;
+	padding: 32px 28px;
+	border-radius: 16px;
+	box-shadow: 0 12px 30px rgba(47, 58, 95, 0.08);
+}
+
+.feature_box h3 {
+	font-size: 20px;
+	color: #2f3a5f;
+	margin-bottom: 12px;
+}
+
+.feature_box p {
+	font-size: 15px;
+	line-height: 1.7;
+	color: #6d7488;
+}
+
+/* 반응형 */
+@media screen and (max-width: 1120px) {
+	.home_wrap {
+		width: 90%;
+	}
+}
+
+@media screen and (max-width: 768px) {
+	section {
+		padding: 45px 0;
+	}
+
+	.home_hero {
+		flex-direction: column;
+		text-align: center;
+		gap: 40px;
+	}
+
+	.hero_text h1 {
+		font-size: 32px;
+	}
+
+	.desc {
+		font-size: 15px;
+	}
+
+	.hero_btns {
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+
+	.hero_card {
+		width: 100%;
+		max-width: 370px;
+	}
+
+	.feature_area {
+		flex-direction: column;
+		margin-top: 50px;
+	}
+}
+
+@media screen and (max-width: 420px) {
+	.hero_text h1 {
+		font-size: 28px;
+	}
+
+	.hero_btns {
+		width: 100%;
+	}
+
+	.btn {
+		width: 100%;
+	}
+
+	.schedule_list li {
+		gap: 10px;
+	}
+
+	.time {
+		min-width: 52px;
+		font-size: 12px;
+	}
+
+	.task {
+		font-size: 14px;
+	}
+}
+
+.welcome_message {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+
+	margin-bottom: 28px;
+}
+
+.welcome_badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	height: 36px;
+
+	padding: 0 16px;
+
+	border-radius: 999px;
+
+	background: #eef2ff;
+	color: #5b7cff;
+
+	font-size: 13px;
+	font-weight: 800;
+}
+
+.welcome_user {
+	font-size: 28px;
+	font-weight: 800;
+
+	color: #1e293b;
+}

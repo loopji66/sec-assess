@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title th:replace="~{/include/title.html::title}"></title>
+
+  <link rel="stylesheet" th:href="@{/css/common.css}">
+  <link rel="stylesheet" th:href="@{/css/header_nav_footer.css}">
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+
+  <script th:src="@{/js/admin.js}"></script>
+</head>
+
+<body data-page="admin-list">
+
+<header th:replace="~{/include/header_nav_footer.html::header}"></header>
+
+<section>
+  <div class="admin_list_wrap">
+
+    <div class="admin_list_header">
+      <p class="sub_title">Admin Management</p>
+      <h2>관리자 목록</h2>
+      <p class="desc">관리자 계정의 승인 상태와 권한을 관리합니다.</p>
+    </div>
+
+    <div class="admin_top">
+
+      <div class="admin_search_box">
+
+        <input type="text"
+               id="search_keyword"
+               placeholder="아이디 검색">
+
+        <button type="button"
+                onclick="searchAdmins()">
+          검색
+        </button>
+
+      </div>
+
+    </div>
+    <div class="admin_table_card">
+      <table class="admin_table">
+        <thead>
+        <tr>
+          <th>NO</th>
+          <th>ID</th>
+          <th>AUTHORITY</th>
+          <th>MAIL</th>
+          <th>PHONE</th>
+          <th>REG_DATE</th>
+          <th>MOD_DATE</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<footer th:replace="~{/include/header_nav_footer.html::footer}"></footer>
+
+<template id="list-template">
+  <tr>
+    <td class="no"></td>
+    <td class="id"></td>
+    <td class="authority"></td>
+    <td class="mail"></td>
+    <td class="phone"></td>
+    <td class="reg_date"></td>
+    <td class="mod_date"></td>
+  </tr>
+</template>
+
+</body>
+</html>

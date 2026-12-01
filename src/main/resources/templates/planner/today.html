@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:replace="~{/include/title.html::title}"></title>
+
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/header_nav_footer.css}">
+    <link rel="stylesheet" th:href="@{/css/today.css}">
+
+    <script th:src="@{/js/today.js}"></script>
+</head>
+<body>
+
+<header th:replace="~{/include/header_nav_footer.html::header}"></header>
+
+<section>
+    <div class="today_wrap">
+
+        <div class="today_header">
+            <p class="sub_title">Today Schedule</p>
+            <h2>오늘 일정</h2>
+            <p class="desc">오늘 해야 할 일정을 한눈에 확인하세요.</p>
+        </div>
+        <div class="today_action">
+            <button type="button"
+                    class="today_add_btn"
+                    onclick="openTodayWriteModal()">
+                + 오늘 일정 추가
+            </button>
+        </div>
+
+        <div class="today_card">
+
+            <div class="date_area">
+                <div class="date_box">
+                    <span class="month" id="today_month">MAY</span>
+                    <strong class="day" id="today_date">11</strong>
+                </div>
+
+                <div class="date_text">
+                    <h3 id="today_full_date">2026년 5월 11일</h3>
+                    <p id="today_day">월요일</p>
+                </div>
+            </div>
+
+            <div class="schedule_area" id="today_schedule_list">
+            </div>
+
+            <div class="empty_area" id="empty_area">
+                <div class="empty_icon">📭</div>
+                <h3>오늘 등록된 일정이 없습니다.</h3>
+                <p>새로운 일정을 등록하고 하루를 계획해보세요.</p>
+                <a th:href="@{/planner}" class="add_btn">일정 등록하기</a>
+            </div>
+
+        </div>
+
+        <div class="today_modal" id="today_modal">
+
+            <div class="today_modal_content">
+
+                <div class="modal_top">
+                    <h3>오늘 일정 등록</h3>
+
+                    <button type="button"
+                            class="close_btn"
+                            onclick="closeTodayWriteModal()">
+                        ✕
+                    </button>
+                </div>
+
+                <div class="modal_body">
+
+                    <div class="form_group">
+                        <label>제목</label>
+                        <input type="text" id="today_title">
+                    </div>
+
+                    <div class="form_group">
+                        <label>내용</label>
+                        <textarea id="today_body"></textarea>
+                    </div>
+
+                    <div class="form_group">
+                        <label>이미지</label>
+                        <input type="file" id="today_file">
+                    </div>
+
+                </div>
+
+                <div class="modal_bottom">
+                    <button type="button"
+                            class="submit_btn"
+                            onclick="writeTodayPlan()">
+                        등록
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="today_modal" id="today_detail_modal">
+
+            <div class="today_modal_content">
+
+                <div class="modal_top">
+                    <h3>일정 상세보기</h3>
+
+                    <button type="button"
+                            class="close_btn"
+                            onclick="closeTodayDetailModal()">
+                        ✕
+                    </button>
+                </div>
+
+                <div class="modal_body">
+
+                    <div class="detail_img_wrap">
+                        <img id="detail_img">
+                    </div>
+
+                    <div class="form_group">
+                        <label>제목</label>
+                        <input type="text" id="detail_title">
+                    </div>
+
+                    <div class="form_group">
+                        <label>내용</label>
+                        <textarea id="detail_body"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="modal_bottom">
+
+                    <input type="button" value="수정" class="btn_modify" onclick="modifyTodayPlan()">
+                    <input type="button" value="삭제" class="btn_delete" onclick="removeTodayPlan()">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<footer th:replace="~{/include/header_nav_footer.html::footer}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+# IntelliJ
+.idea/
+
+# Build
+target/
+
+# Environment / Secrets
+.env
+.env.*
+application-local.yml
+application-local.properties
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ========================================
+# Security Assessment Platform 2.0
+# ========================================
+
+# IDE and local settings
+.idea/
+.vscode/
+*.iml
+
+# Gradle and build artifacts
+.gradle/
+build/
+target/
+out/
+dist/
+*.class
+*.tsbuildinfo
+
+# Frontend dependencies
+node_modules/
+
+# Python virtual environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local security analysis artifacts
+/codeql-db/
+/security/
+/security-platform/workspace/
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-local.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Local testing artifacts
+/csrf_test.html
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Gradle Wrapper - required
+!gradle/wrapper/gradle-wrapper.jar

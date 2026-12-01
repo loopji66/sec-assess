@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTO Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.office.calendar.planner.mapper.PlannerMapper">
+
+    <!-- 일정 등록 -->
+    <insert id="insertPlan"
+            parameterType="PlannerDto"
+            useGeneratedKeys="true"
+            keyProperty="no">
+
+        INSERT INTO PLAN (
+            ORI_NO,
+            OWNER_ID,
+            ORI_OWNER_ID,
+            YEAR,
+            MONTH,
+            DATE,
+            TITLE,
+            BODY,
+            IMG_NAME,
+            REG_DATE,
+            MOD_DATE
+        )
+        VALUES (
+                   #{ori_no},
+                   #{owner_id},
+                   #{ori_owner_id},
+                   #{year},
+                   #{month},
+                   #{date},
+                   #{title},
+                   #{body},
+                   #{img_name},
+                   NOW(),
+                   NOW()
+               )
+
+    </insert>
+
+    <!-- 월별 일정 조회 -->
+    <select id="selectPlansByMonth"
+            parameterType="map"
+            resultType="PlannerDto">
+
+        SELECT
+            NO,
+            ORI_NO,
+            OWNER_ID,
+            ORI_OWNER_ID,
+            YEAR,
+            MONTH,
+            DATE,
+            TITLE,
+            BODY,
+            IMG_NAME,
+            REG_DATE,
+            MOD_DATE
+        FROM PLAN
+        WHERE
+            OWNER_ID = #{owner_id}
+          AND YEAR = #{year}
+          AND MONTH = #{month}
+        ORDER BY
+            DATE ASC,
+            NO ASC
+
+    </select>
+
+    <!-- 오늘 일정 조회 -->
+    <select id="selectTodayPlans"
+            parameterType="map"
+            resultType="PlannerDto">
+
+        SELECT
+            NO,
+            ORI_NO,
+            OWNER_ID,
+            ORI_OWNER_ID,
+            YEAR,
+            MONTH,
+            DATE,
+            TITLE,
+            BODY,
+            IMG_NAME,
+            REG_DATE,
+            MOD_DATE
+        FROM PLAN
+        WHERE
+            OWNER_ID = #{owner_id}
+          AND YEAR = #{year}
+          AND MONTH = #{month}
+          AND DATE = #{date}
+        ORDER BY
+            NO DESC
+
+    </select>
+
+    <!-- 일정 상세 조회 -->
+    <select id="selectPlanByNo"
+            parameterType="int"
+            resultType="PlannerDto">
+
+        SELECT
+            NO,
+            ORI_NO,
+            OWNER_ID,
+            ORI_OWNER_ID,
+            YEAR,
+            MONTH,
+            DATE,
+            TITLE,
+            BODY,
+            IMG_NAME,
+            REG_DATE,
+            MOD_DATE
+        FROM PLAN
+        WHERE
+            NO = #{no}
+
+    </select>
+
+    <!-- 일정 수정: 파일 변경 있는 경우 -->
+    <update id="updatePlanWithFile"
+            parameterType="PlannerDto">
+
+        UPDATE PLAN
+        SET
+            YEAR = #{year},
+            MONTH = #{month},
+            DATE = #{date},
+            TITLE = #{title},
+            BODY = #{body},
+            IMG_NAME = #{img_name},
+            MOD_DATE = NOW()
+        WHERE
+            NO = #{no}
+
+    </update>
+
+    <!-- 일정 수정: 파일 변경 없는 경우 -->
+    <update id="updatePlanWithoutFile"
+            parameterType="PlannerDto">
+
+        UPDATE PLAN
+        SET
+            YEAR = #{year},
+            MONTH = #{month},
+            DATE = #{date},
+            TITLE = #{title},
+            BODY = #{body},
+            MOD_DATE = NOW()
+        WHERE
+            NO = #{no}
+
+    </update>
+
+    <!-- 일정 삭제 -->
+    <delete id="deletePlanByNo"
+            parameterType="int">
+
+        DELETE FROM PLAN
+        WHERE NO = #{no}
+
+    </delete>
+
+    <update id="updatePlanOriNo"
+            parameterType="PlannerDto">
+
+        UPDATE PLAN
+        SET
+            ORI_NO = #{ori_no}
+        WHERE
+            NO = #{no}
+
+    </update>
+
+    <select id="selectUploadFiles"
+            resultType="PlannerDto">
+
+        SELECT
+            NO,
+            OWNER_ID,
+            ORI_OWNER_ID,
+            TITLE,
+            IMG_NAME,
+            REG_DATE
+        FROM PLAN
+        WHERE IMG_NAME IS NOT NULL
+          AND IMG_NAME != ''
+        ORDER BY NO DESC
+
+    </select>
+
+</mapper>
