@@ -116,3 +116,9 @@ Thumbs.db
 
 # Gradle Wrapper - required
 !gradle/wrapper/gradle-wrapper.jar
+
+# Preserve Java source packages
+!**/src/main/**/target/
+!**/src/main/**/target/**
+!**/src/test/**/target/
+!**/src/test/**/target/**
