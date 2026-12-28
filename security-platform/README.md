@@ -1,30 +1,31 @@
-# Security Assessment Platform 2.0 — submission MVP
+# Security Assessment Platform 2.0
 
-Independent local assessment platform. Calendar is a registered target, not the platform itself.
+Java 기반 애플리케이션을 대상으로 하는 로컬 통합 보안 분석 플랫폼입니다.
 
-* P01–P03: dashboard, real Semgrep/Syft/Grype/CodeQL/SpotBugs execution, normalized findings and candidate grouping.
-* P04–P06: synthetic loopback policy lab, expected-vs-observed authentication/authorization/session checks, retest comparison and Markdown report.
-* P07: Spring Boot application-bytecode call graph (`javap -p -c -s`), descriptor-qualified directed edges and BFS shortest declared-call path, per-run evidence JSON.
-* P10 MVP: standalone Jazzer 0.30.0, two synthetic filename-policy targets, seeded counterexample and bounded fixed revision experiment; persisted raw logs and result JSON.
-* SpotBugs: findings-only exit 1 is not an analysis error; bits 2 and 4, unknown bits, Gradle failure and XML errors still indicate incomplete analysis.
+## Core Features
 
-## Quick start (Windows, PowerShell)
+- SAST: Semgrep, CodeQL, SpotBugs / FindSecBugs
+- SBOM: Syft
+- SCA: Grype
+- Finding normalization and candidate grouping
+- Java Bytecode Reachability: javap, Call Graph, BFS
 
-See [SUBMISSION-RUNBOOK.md](docs/SUBMISSION-RUNBOOK.md). Use the original Calendar root's `gradlew.bat`. Do not delete `workspace`. CodeQL is opt-in only where the license permits. Keep local test and scan outputs private; do not expose ports outside loopback.
+## Architecture
 
-## Boundaries
+- backend: Spring Boot REST API 및 분석 엔진
+- frontend: React / TypeScript 대시보드
+- workspace: 로컬 분석 결과 및 증적
 
-The project is an AI-assisted prototype. The graph is not a whole-program or exploitability engine. CVE-to-vulnerable-method mapping, full Data Flow, VEX, AI analyst, real incident analysis and exploitability verdicts are not implemented. The fuzzing policy is synthetic, not the original Calendar upload implementation. P04 uses a separate synthetic HTTP server. P06 reports for that server cannot include static scans for a different target ID; retain separate artifacts. No claims of novel vulnerability discovery or production readiness.
+## Documentation
 
-## Verification
+프로젝트 개요, 실행 방법, 검증 결과 및 분석 한계는
+[메인 README](../README.md)를 참고해 주세요.
 
-Initial packaging validation and environment limitations are documented in [VALIDATION.md](docs/VALIDATION.md).
+이전 개발 단계의 실험 자료와 문서는 현재 포트폴리오 기능 범위와 구분합니다.
 
+## Scope
 
+AI 보조 개발을 활용한 로컬 연구용 프로토타입입니다.
 
-Subsequent Windows execution and verification were completed on November 30–December 1, 2026. See the main project README for observed results, screenshots, experimental conditions, and analysis limitations.
-
-
-
-Prior development-stage documentation remains in docs/ for reference.
-
+Reachability 결과는 실제 취약점 악용 가능성을 확정하지 않습니다.
+CVE 자동 매핑, Exploitability 분석 및 VEX 생성은 향후 연구 범위입니다.

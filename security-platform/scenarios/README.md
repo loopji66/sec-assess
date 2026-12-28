@@ -1,2 +1,0 @@
-# Local policy scenario definitions
-`local-policy.properties`: executable only against the provided synthetic local lab. `calendar-example.properties`: template only, requires synthetic users, confirmed login and unique synthetic resource marker. See `../docs/p04-p06.md`. Configuration is trusted local administrator input, never accepted from browser. No arbitrary remote URLs, payloads or mutations. Only protected GET and configured login/logout POST. Credentials from environment; never put real accounts or secrets in these files.

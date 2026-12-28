@@ -43,7 +43,7 @@ public class ResearchController {
         }catch(Exception e){return bad(e);}
     }
     @GetMapping("/reachability") public ResponseEntity<?> history(){return records("research/reachability",false);}
-    @GetMapping("/fuzzing") public ResponseEntity<?> fuzzing(){return records("research/fuzzing",true);}
+
     private ResponseEntity<?> records(String sub,boolean nested){try{Path root=workspace();Path folder=root.resolve(sub);if(!Files.isDirectory(folder))return ResponseEntity.ok(List.of());folder=safe(root,folder);var rows=new ArrayList<com.fasterxml.jackson.databind.JsonNode>();
         try(var paths=Files.list(folder)){for(Path p:paths.limit(200).toList()){if(nested){if(!Files.isDirectory(p,LinkOption.NOFOLLOW_LINKS))continue;p=p.resolve("run.json");}if(!Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS)||!p.toString().endsWith(".json")||Files.size(p)>1024*1024)continue;rows.add(mapper.readTree(safe(root,p).toFile()));}}
         rows.sort(Comparator.comparing((com.fasterxml.jackson.databind.JsonNode n)->n.path("checkedAt").asText()).reversed());return ResponseEntity.ok(rows);

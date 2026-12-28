@@ -24,11 +24,7 @@ public class DashboardController {
             new Module("scan", "Security Scan", "AVAILABLE"),
             new Module("findings", "Findings", "AVAILABLE"),
             new Module("sbom", "SBOM & CVE", "AVAILABLE"),
-            new Module("verification", "Dynamic Verification", "AVAILABLE"),
-            new Module("remediation", "Remediation", "AVAILABLE"),
-            new Module("reports", "Reports", "AVAILABLE"),
-            new Module("reachability", "Reachability", "AVAILABLE_MVP"),
-            new Module("fuzzing", "Jazzer Fuzzing", "AVAILABLE_MVP")
+            new Module("reachability", "Reachability", "AVAILABLE_MVP")
         ), List.of("Semgrep", "Syft", "Grype", "CodeQL", "SpotBugs / FindSecBugs")
             .stream().map(name -> new Tool(name, "CHECKED_PER_SCAN")).toList());
     }
